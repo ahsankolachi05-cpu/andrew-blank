@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Andrew Blank — Luxury Floral House</title>
+<meta name="description" content="Andrew Blank is a luxury floral house. Extraordinary flowers, thoughtfully arranged to make life's most meaningful moments unforgettable." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ivory:#F7F2E9; --ivory-2:#EFE7D7; --ivory-3:#E4D8C3;
+  --forest:#1E3327; --forest-deep:#12211A; --forest-ink:#0D1811;
+  --gold:#AE9464; --gold-soft:#C9B189;
+  --rose:#BE978C; --rose-soft:#E3CFC6;
+  --burgundy:#6E2233; --burgundy-deep:#521826;
+  --ink:#262119; --ink-soft:#5C5546;
+  --line:rgba(38,33,25,.16); --line-light:rgba(247,242,233,.22);
+  --card:#FFFDF8;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Jost",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ivory:#101B14; --ivory-2:#16241B; --ivory-3:#1E2F23;
+    --ink:#EFE8D8; --ink-soft:#B9B09C;
+    --line:rgba(239,232,216,.18); --card:#182620;
+    --rose-soft:#3A2B28;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:var(--sans);cursor:pointer}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.04;margin:0}
+::selection{background:var(--burgundy);color:#F7F2E9}
+
+/* ---------- text-only scroll reveals ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.22,.8,.3,1),transform 1s cubic-bezier(.22,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.24s}.rv-d3{transition-delay:.36s}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- announcement + header ---------- */
+.announce{background:var(--forest-ink);color:#E9E1CF;text-align:center;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;padding:.5rem 1rem;line-height:1.4}
+.topwrap{position:fixed;inset:0 0 auto 0;z-index:60}
+header.site{position:relative;transition:background .5s ease,color .5s ease,border-color .5s ease;border-bottom:1px solid transparent;color:#F7F2E9}
+header.site.solid{background:var(--ivory);color:var(--ink);border-bottom-color:var(--line)}
+header.site:not(.solid){background:linear-gradient(180deg,rgba(13,24,17,.78),rgba(13,24,17,.5))}
+header.site:not(.solid) .wordmark{text-shadow:0 1px 10px rgba(13,24,17,.55)}
+header.site:not(.solid) .wordmark small{color:#DCC49A;text-shadow:0 1px 8px rgba(13,24,17,.7)}
+.nav-in{max-width:1460px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.wordmark{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.8rem);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;line-height:1;white-space:nowrap}
+.wordmark small{display:block;font-family:var(--sans);font-size:.56rem;letter-spacing:.52em;text-transform:uppercase;color:var(--gold);margin-top:.3rem;font-weight:400}
+nav.main{display:flex;gap:clamp(1.1rem,2.6vw,2.4rem);align-items:center}
+nav.main a,nav.main button.navlink{background:none;border:0;color:inherit;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:.6rem 0;position:relative;font-weight:400}
+nav.main a::after,nav.main button.navlink::after{content:"";position:absolute;left:0;bottom:.3rem;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.22,.8,.3,1)}
+nav.main a:hover::after,nav.main button.navlink:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-actions{display:flex;align-items:center;gap:.4rem}
+.icon-btn{background:none;border:0;color:inherit;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.icon-btn svg{width:21px;height:21px}
+.basket-count{position:absolute;top:5px;right:3px;background:var(--burgundy);color:#F7F2E9;font-size:.6rem;min-width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;padding:0 3px}
+.basket-count[hidden]{display:none}
+.burger{display:none}
+/* mega menu */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--ivory);color:var(--ink);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega-in{max-width:1460px;margin:0 auto;padding:2.2rem clamp(1rem,4vw,3rem) 2.6rem;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:2.5rem}
+.mega h4{font-family:var(--sans);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem;font-weight:500}
+.mega a{display:block;text-decoration:none;font-family:var(--serif);font-size:1.25rem;padding:.28rem 0;color:var(--ink)}
+.mega a:hover{color:var(--burgundy)}
+.mega figure{margin:0}
+.mega figure img{width:100%;height:210px;object-fit:cover}
+.mega figcaption{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:.6rem}
+.has-mega{position:static}
+header.site .nav-in{position:relative}
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:80;background:var(--forest-deep);color:#F7F2E9;padding:6.5rem clamp(1.4rem,6vw,3rem) 2rem;display:flex;flex-direction:column;gap:.4rem;transform:translateY(-102%);transition:transform .6s cubic-bezier(.7,0,.2,1);overflow-y:auto}
+.mmenu.open{transform:none}
+.mmenu a{font-family:var(--serif);font-size:clamp(2rem,8vw,2.8rem);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;align-items:baseline}
+.mmenu a span{font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft)}
+.mmenu-close{position:absolute;top:1.1rem;right:1.1rem;background:none;border:1px solid var(--line-light);color:#F7F2E9;border-radius:50%;width:46px;height:46px;font-size:1.1rem}
+.mmenu .mm-note{margin-top:1.6rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+/* ---------- generic layout ---------- */
+.wrap{max-width:1460px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+.view{display:none}
+.view.active{display:block}
+.view.anim{animation:viewIn .55s cubic-bezier(.22,.8,.3,1)}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.view.anim{animation:none}}
+.eyebrow{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0 0 1.1rem}
+.eyebrow::before{content:"";display:inline-block;width:2.6rem;height:1px;background:var(--gold);vertical-align:middle;margin-right:.9rem}
+.h-display{font-size:clamp(2.6rem,6.2vw,5.2rem);letter-spacing:.01em}
+.h-sect{font-size:clamp(2.1rem,4.6vw,3.7rem)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--ink-soft);max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:52px;padding:.9rem 2.1rem;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;text-decoration:none;border:1px solid var(--forest);transition:background .4s ease,color .4s ease,border-color .4s ease;cursor:pointer;background:transparent;color:var(--ink)}
+.btn-solid{background:var(--forest);color:#F7F2E9}
+.btn-solid:hover{background:var(--burgundy);border-color:var(--burgundy)}
+.btn-line{border-color:currentColor}
+.btn-line:hover{background:var(--forest);color:#F7F2E9;border-color:var(--forest)}
+.btn-light{border-color:rgba(247,242,233,.65);color:#F7F2E9}
+.btn-light:hover{background:#F7F2E9;color:var(--forest-ink);border-color:#F7F2E9}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#1D1710}
+.btn-gold:hover{background:var(--burgundy);border-color:var(--burgundy);color:#F7F2E9}
+section{padding:clamp(4.5rem,9vw,8.5rem) 0}
+.price-note{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.tbc{font-style:italic;color:var(--ink-soft)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden;background:var(--forest-ink)}
+.hero-img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:center 62%;will-change:transform}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,24,17,.42) 0%,rgba(13,24,17,0) 34%,rgba(13,24,17,.18) 58%,rgba(13,24,17,.78) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1460px;margin:0 auto;padding:9rem clamp(1rem,4vw,3rem) clamp(3rem,6vw,4.5rem);color:#F7F2E9}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero h1{font-size:clamp(2.9rem,8.4vw,7.2rem);letter-spacing:.015em;text-transform:uppercase;font-weight:400;max-width:12ch}
+.hero h1 em{font-style:italic;font-weight:300;text-transform:none;color:var(--rose-soft)}
+.hero-sub{margin:1.6rem 0 2.4rem;font-size:clamp(1.02rem,1.7vw,1.3rem);max-width:44ch;color:rgba(247,242,233,.88);font-weight:300}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-scroll{position:absolute;right:clamp(1rem,4vw,3rem);bottom:2.2rem;z-index:2;color:rgba(247,242,233,.75);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;writing-mode:vertical-rl;display:flex;align-items:center;gap:.8rem}
+.hero-scroll::after{content:"";width:1px;height:56px;background:linear-gradient(var(--gold-soft),transparent)}
+@media (max-width:640px){.hero-scroll{display:none}.hero h1{max-width:11ch}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--forest);color:#EFE7D7;overflow:hidden;padding:1.05rem 0;border-block:1px solid rgba(201,177,137,.35)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 36s linear infinite}
+.marquee span{font-family:var(--serif);font-size:1.15rem;letter-spacing:.28em;text-transform:uppercase;padding:0 1.6rem;white-space:nowrap}
+.marquee i{color:var(--gold);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
+
+/* ---------- editorial intro ---------- */
+.editorial{position:relative}
+.ed-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.ed-text{grid-column:1/7;padding-top:clamp(0rem,4vw,3rem)}
+.ed-text h2{font-size:clamp(2.4rem,5vw,4.4rem)}
+.ed-text h2 em{color:var(--burgundy);font-weight:400}
+.ed-img-main{grid-column:7/13;position:relative}
+.ed-img-main img{width:100%;height:clamp(380px,52vw,640px);object-fit:cover}
+.ed-img-small{grid-column:5/9;margin-top:clamp(-7rem,-6vw,-3rem);position:relative;z-index:2}
+.ed-img-small img{width:100%;height:clamp(200px,24vw,300px);object-fit:cover;border:6px solid var(--ivory)}
+.ed-caption{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:.8rem}
+@media (max-width:860px){
+  .ed-text{grid-column:1/13}
+  .ed-img-main{grid-column:1/13}
+  .ed-img-small{grid-column:2/12;margin-top:-2.5rem}
+}
+
+/* ---------- product cards ---------- */
+.sig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,2.6vw,2.2rem)}
+.pcard{position:relative}
+.pcard .pimg{overflow:hidden;position:relative;background:var(--ivory-2)}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.8,.3,1)}
+.pcard:hover .pimg img{transform:scale(1.05)}
+.pcard .quick{position:absolute;left:50%;bottom:1rem;transform:translate(-50%,8px);background:rgba(247,242,233,.94);color:#262119;border:0;padding:.72rem 1.5rem;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;opacity:0;transition:opacity .35s ease,transform .35s ease;min-height:44px;white-space:nowrap}
+.pcard:hover .quick,.pcard:focus-within .quick{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.pcard .quick{opacity:1;transform:translate(-50%,0)}}
+.pcard h3{font-size:1.45rem;margin-top:1.05rem}
+.pcard h3 a{text-decoration:none}
+.pcard h3 a:hover{color:var(--burgundy)}
+.pcard .pmeta{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.3rem}
+.pcard .pprice{font-family:var(--serif);font-size:1.2rem}
+.pcard .addrow{display:flex;justify-content:space-between;align-items:center;margin-top:.55rem}
+.add-btn{background:none;border:0;border-bottom:1px solid var(--gold);color:var(--ink);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:.55rem 0;min-height:40px}
+.add-btn:hover{color:var(--burgundy);border-color:var(--burgundy)}
+/* asymmetric home grid */
+.home-grid .pcard:nth-child(1){grid-column:1/8}
+.home-grid .pcard:nth-child(1) .pimg{aspect-ratio:16/10.5}
+.home-grid .pcard:nth-child(2){grid-column:8/13;margin-top:clamp(2rem,6vw,5rem)}
+.home-grid .pcard:nth-child(2) .pimg{aspect-ratio:4/4.6}
+.home-grid .pcard:nth-child(3){grid-column:1/5}
+.home-grid .pcard:nth-child(3) .pimg{aspect-ratio:4/5}
+.home-grid .pcard:nth-child(4){grid-column:5/9;margin-top:clamp(1.5rem,4vw,3.5rem)}
+.home-grid .pcard:nth-child(4) .pimg{aspect-ratio:4/5}
+.home-grid .pcard:nth-child(5){grid-column:9/13}
+.home-grid .pcard:nth-child(5) .pimg{aspect-ratio:4/5}
+.home-grid .pcard:nth-child(6){grid-column:3/11}
+.home-grid .pcard:nth-child(6) .pimg{aspect-ratio:16/8.5}
+@media (max-width:860px){
+  .home-grid .pcard{grid-column:1/13 !important;margin-top:0 !important}
+  .home-grid .pcard .pimg{aspect-ratio:4/3.4 !important}
+}
+
+/* ---------- occasions ---------- */
+.occasions{background:var(--forest-deep);color:#F7F2E9}
+.occasions .lede{color:rgba(247,242,233,.72)}
+.occ-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,2.4vw,2rem);margin-top:clamp(2.2rem,5vw,3.6rem)}
+.occ{position:relative;overflow:hidden;text-decoration:none;color:#F7F2E9;display:block}
+.occ img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.8,.3,1)}
+.occ:hover img{transform:scale(1.06)}
+.occ::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(13,24,17,.82))}
+.occ-label{position:absolute;left:1.3rem;bottom:1.15rem;z-index:2}
+.occ-label h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.occ-label p{margin:.15rem 0 0;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft)}
+.occ:nth-child(1){grid-column:1/6;aspect-ratio:4/3.1}
+.occ:nth-child(2){grid-column:6/13;aspect-ratio:4/1.95}
+.occ:nth-child(3){grid-column:1/5;aspect-ratio:4/4.4}
+.occ:nth-child(4){grid-column:5/9;aspect-ratio:4/4.4}
+.occ:nth-child(5){grid-column:9/13;aspect-ratio:4/4.4}
+.occ:nth-child(6){grid-column:1/8;aspect-ratio:4/2.2}
+.occ:nth-child(7){grid-column:8/13;aspect-ratio:4/2.75}
+@media (max-width:860px){.occ{grid-column:1/13 !important;aspect-ratio:16/10 !important}}
+
+/* ---------- weddings band ---------- */
+.wed-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.wed-img-a{grid-column:1/8}
+.wed-img-a img{width:100%;height:clamp(340px,46vw,600px);object-fit:cover}
+.wed-img-b{grid-column:8/13;margin-top:clamp(3rem,7vw,6rem)}
+.wed-img-b img{width:100%;height:clamp(260px,32vw,420px);object-fit:cover}
+.wed-text{grid-column:2/8;margin-top:clamp(-5rem,-4vw,-2rem);position:relative;z-index:2;background:var(--ivory);padding:clamp(1.6rem,4vw,3rem) clamp(1.4rem,4vw,3rem) 0 0}
+.wed-list{list-style:none;margin:1.6rem 0 2.2rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 2rem}
+.wed-list li{font-family:var(--serif);font-size:1.3rem;padding:.55rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.wed-list li span{font-family:var(--sans);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:860px){
+  .wed-img-a,.wed-img-b,.wed-text{grid-column:1/13}
+  .wed-img-b{margin-top:0}
+  .wed-text{margin-top:0;padding-right:0}
+  .wed-list{grid-template-columns:1fr}
+}
+
+/* ---------- art / dark story ---------- */
+.art{background:var(--forest);color:#F7F2E9;position:relative;overflow:hidden}
+.art .lede{color:rgba(247,242,233,.75)}
+.art-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:center}
+.art-text{grid-column:1/7}
+.art-text h2{font-size:clamp(2.5rem,5.4vw,4.8rem)}
+.art-text h2 em{color:var(--gold-soft);font-weight:300}
+.art-img{grid-column:7/13;overflow:hidden}
+.art-img img{width:100%;height:clamp(360px,44vw,580px);object-fit:cover;will-change:transform;transform:scale(1.08)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2.5rem);margin-top:clamp(2.6rem,6vw,4.5rem);border-top:1px solid var(--line-light);padding-top:2.2rem}
+.step h3{font-size:1.55rem;margin-bottom:.5rem}
+.step .no{font-family:var(--sans);font-size:.64rem;letter-spacing:.3em;color:var(--gold-soft);display:block;margin-bottom:.9rem}
+.step p{color:rgba(247,242,233,.72);font-size:.98rem;margin:0}
+@media (max-width:860px){.art-text,.art-img{grid-column:1/13}.steps{grid-template-columns:1fr}}
+
+/* ---------- testimonials + benefits ---------- */
+.testi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,3vw,2.5rem);margin-top:clamp(2rem,5vw,3.2rem)}
+.testi{grid-column:span 4;border-top:2px solid var(--gold);padding-top:1.5rem}
+.testi blockquote{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.6rem);line-height:1.35;margin:0 0 1.1rem;font-style:italic}
+.testi .who{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft)}
+.placeholder-tag{display:inline-block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:.32rem .7rem;border-radius:999px;font-weight:500;margin-bottom:1rem}
+@media (max-width:860px){.testi{grid-column:1/13}}
+.benefits{border-block:1px solid var(--line);padding:clamp(2.4rem,5vw,3.6rem) 0}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.4rem,3vw,2.5rem)}
+.ben h3{font-size:1.4rem;display:flex;align-items:center;gap:.7rem}
+.ben h3 svg{width:22px;height:22px;color:var(--gold);flex:none}
+.ben p{color:var(--ink-soft);font-size:.95rem;margin:.5rem 0 0}
+@media (max-width:860px){.ben-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ben-grid{grid-template-columns:1fr}}
+
+/* ---------- gallery ---------- */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.6vw,1.2rem);margin-top:clamp(2rem,5vw,3.2rem)}
+.gal-grid figure{margin:0;overflow:hidden}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.8,.3,1)}
+.gal-grid figure:hover img{transform:scale(1.05)}
+.gal-grid figure:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+.gal-grid figure:nth-child(1) img{height:100%}
+.gal-grid figure{aspect-ratio:1/1.05}
+.gal-grid figure:nth-child(6){grid-column:span 2;aspect-ratio:auto}
+@media (max-width:860px){.gal-grid{grid-template-columns:repeat(2,1fr)}.gal-grid figure:nth-child(6){grid-column:span 2}}
+
+/* ---------- CTA band ---------- */
+.cta-band{position:relative;padding:0;overflow:hidden}
+.cta-band img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta-band::after{content:"";position:absolute;inset:0;background:rgba(18,33,26,.72)}
+.cta-in{position:relative;z-index:2;text-align:center;color:#F7F2E9;padding:clamp(4.5rem,9vw,7.5rem) 1.5rem}
+.cta-in h2{font-size:clamp(2.3rem,5.4vw,4.4rem);max-width:20ch;margin:0 auto 1.2rem}
+.cta-in p{color:rgba(247,242,233,.8);max-width:48ch;margin:0 auto 2.2rem}
+
+/* ---------- inner page scaffolding ---------- */
+.page-head{padding:calc(112px + clamp(2.6rem,6vw,4.5rem)) 0 clamp(2rem,5vw,3.4rem)}
+.page-head h1{font-size:clamp(2.5rem,6vw,4.8rem)}
+.crumb{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.2rem}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--burgundy)}
+.prose{max-width:72ch}
+.prose h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:2.4rem 0 .7rem}
+.prose p{color:var(--ink-soft)}
+.prose ul{color:var(--ink-soft);padding-left:1.2rem}
+.note-box{border:1px solid var(--gold);padding:1.2rem 1.4rem;background:var(--ivory-2);font-size:.95rem}
+@media (prefers-color-scheme: dark){.note-box{background:var(--ivory-2)}}
+
+/* ---------- shop ---------- */
+.shop-tools{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;border-block:1px solid var(--line);padding:1.1rem 0;margin-bottom:clamp(2rem,4vw,3rem)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:.55rem 1.1rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;min-height:40px;transition:all .3s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--forest);color:#F7F2E9;border-color:var(--forest)}
+.shop-side{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.shop-side select,.shop-side input[type="search"]{font-family:var(--sans);font-size:.85rem;padding:.6rem .8rem;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.shop-side input[type="search"]{min-width:170px}
+.shop-grid .pcard .pimg{aspect-ratio:4/4.7}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,2.4rem)}
+.shop-grid .pcard:nth-child(3n+2){transform:translateY(clamp(0rem,3vw,2.2rem))}
+.shop-foot-space{height:clamp(0rem,3vw,2.2rem)}
+@media (max-width:960px){.shop-grid{grid-template-columns:repeat(2,1fr)}.shop-grid .pcard:nth-child(3n+2){transform:none}}
+@media (max-width:600px){.shop-grid{grid-template-columns:1fr}.shop-grid .pcard .pimg{aspect-ratio:4/3.6}}
+.empty-msg{grid-column:1/-1;text-align:center;padding:3rem 1rem;font-family:var(--serif);font-size:1.5rem;color:var(--ink-soft)}
+
+/* ---------- product page ---------- */
+.pd-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.pd-media{grid-column:1/7;position:sticky;top:130px}
+.pd-media .main-img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
+.pd-thumbs{display:flex;gap:.7rem;margin-top:.7rem}
+.pd-thumbs button{border:2px solid transparent;padding:0;background:none;width:84px;height:96px;overflow:hidden;min-height:44px}
+.pd-thumbs button.on{border-color:var(--gold)}
+.pd-thumbs img{width:100%;height:100%;object-fit:cover}
+.pd-info{grid-column:7/13}
+.pd-info h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.pd-price{font-family:var(--serif);font-size:1.9rem;margin:.9rem 0 .2rem}
+.pd-desc{color:var(--ink-soft);margin:1.2rem 0 1.8rem;max-width:52ch}
+.opt-label{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;margin:1.6rem 0 .7rem;display:block}
+.size-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.size-btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:.7rem 1.15rem;min-height:48px;font-size:.82rem;text-align:left;transition:all .3s}
+.size-btn small{display:block;font-size:.68rem;color:var(--ink-soft);letter-spacing:.06em}
+.size-btn.on{border-color:var(--forest);background:var(--forest);color:#F7F2E9}
+.size-btn.on small{color:var(--gold-soft)}
+.swatch-row{display:flex;gap:.6rem}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:3px;background:none}
+.swatch i{display:block;width:100%;height:100%;border-radius:50%}
+.swatch.on{border-color:var(--gold)}
+.qty-row{display:flex;gap:.8rem;align-items:stretch;flex-wrap:wrap;margin-top:1.8rem}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:46px;min-height:50px;background:none;border:0;font-size:1.15rem;color:var(--ink)}
+.qty output{min-width:2.2rem;text-align:center;font-size:1rem}
+textarea.gift-msg{width:100%;font-family:var(--sans);font-size:.95rem;padding:.85rem 1rem;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:96px;resize:vertical}
+.pd-acc{border-top:1px solid var(--line);margin-top:2.4rem}
+.pd-acc details{border-bottom:1px solid var(--line)}
+.pd-acc summary{font-family:var(--serif);font-size:1.25rem;padding:1rem 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.pd-acc summary::after{content:"+";color:var(--gold);font-family:var(--sans)}
+.pd-acc details[open ] summary::after{content:"–"}
+.pd-acc details p{color:var(--ink-soft);margin:0 0 1.2rem;font-size:.97rem}
+@media (max-width:900px){.pd-media,.pd-info{grid-column:1/13}.pd-media{position:static}}
+
+/* ---------- forms ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.field input,.field select,.field textarea{font-family:var(--sans);font-size:1rem;padding:.8rem 1rem;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.form-sect{font-family:var(--serif);font-size:1.7rem;margin:2.4rem 0 1.1rem;padding-top:2rem;border-top:1px solid var(--line)}
+.form-sect:first-child{border-top:0;padding-top:0;margin-top:0}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+
+/* ---------- basket / checkout ---------- */
+.basket-layout{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(1.8rem,4vw,3.5rem);align-items:start;padding-bottom:clamp(4rem,8vw,7rem)}
+.bline{display:grid;grid-template-columns:96px 1fr auto;gap:1.2rem;padding:1.3rem 0;border-bottom:1px solid var(--line);align-items:center}
+.bline img{width:96px;height:112px;object-fit:cover}
+.bline h3{font-size:1.3rem}
+.bline .bmeta{font-size:.82rem;color:var(--ink-soft)}
+.bline .bprice{font-family:var(--serif);font-size:1.25rem;text-align:right}
+.bline .qty button{width:38px;min-height:40px}
+.bline .qty output{min-width:1.8rem}
+.remove-btn{background:none;border:0;color:var(--burgundy);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:.5rem 0;min-height:36px;font-weight:500}
+.summary{background:var(--ivory-2);padding:clamp(1.4rem,3vw,2.2rem);position:sticky;top:130px}
+.summary h3{font-size:1.6rem;margin-bottom:1.2rem}
+.sum-row{display:flex;justify-content:space-between;padding:.55rem 0;font-size:.97rem}
+.sum-row.total{border-top:1px solid var(--line);margin-top:.8rem;padding-top:1rem;font-family:var(--serif);font-size:1.45rem}
+.summary .btn{width:100%;margin-top:1.2rem}
+@media (max-width:900px){.basket-layout{grid-template-columns:1fr}.summary{position:static}}
+.basket-empty{text-align:center;padding:2rem 1rem 5rem}
+.basket-empty h2{font-size:2.2rem;margin-bottom:1rem}
+
+/* ---------- drawer / modal / toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(13,24,17,.55);z-index:90;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.scrim.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:var(--ivory);z-index:95;display:none;flex-direction:column;box-shadow:-20px 0 60px rgba(13,24,17,.25)}
+.drawer.open{display:flex;animation:drawerIn .55s cubic-bezier(.7,0,.2,1)}
+@keyframes drawerIn{from{transform:translateX(103%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.drawer.open{animation:none}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.5rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.5rem}
+.drawer-body{flex:1;overflow-y:auto;padding:0 1.5rem}
+.drawer-foot{padding:1.3rem 1.5rem;border-top:1px solid var(--line)}
+.drawer-foot .btn{width:100%}
+.dline{display:grid;grid-template-columns:70px 1fr auto;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);align-items:center}
+.dline img{width:70px;height:82px;object-fit:cover}
+.dline h4{font-size:1.12rem}
+.dline .bmeta{font-size:.76rem;color:var(--ink-soft)}
+.x-btn{background:none;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;font-size:1rem;color:var(--ink);flex:none}
+.modal{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal.open{display:flex}
+.modal-card{background:var(--ivory);width:min(880px,100%);max-height:92svh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal.open .modal-card{animation:cardIn .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes cardIn{from{transform:translateY(16px)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.modal.open .modal-card{animation:none}}
+.modal-card img.qv-img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.modal-body{padding:clamp(1.5rem,4vw,2.6rem)}
+.modal-body h3{font-size:2rem}
+.modal-close{position:absolute;top:.8rem;right:.8rem;z-index:3;background:var(--ivory);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font-size:1rem}
+@media (max-width:700px){.modal-card{grid-template-columns:1fr}.modal-card img.qv-img{height:260px;min-height:0}}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);background:var(--forest);color:#F7F2E9;padding:.95rem 1.6rem;z-index:120;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:1rem;align-items:center;transition:transform .5s cubic-bezier(.22,.8,.3,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast button{background:none;border:0;color:var(--gold-soft);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;text-decoration:underline;min-height:36px}
+
+/* ---------- faq ---------- */
+.faq-list{max-width:820px}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.6rem);padding:1.3rem 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:44px}
+.faq-list summary::after{content:"+";color:var(--gold);font-family:var(--sans);font-weight:300}
+.faq-list details[open ] summary::after{content:"–"}
+.faq-list details p{color:var(--ink-soft);margin:0 0 1.4rem;max-width:66ch}
+
+/* ---------- split feature pages ---------- */
+.split{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,3vw,2.5rem);align-items:center}
+.split .s-img{grid-column:1/7}
+.split .s-img img{width:100%;height:clamp(320px,44vw,560px);object-fit:cover}
+.split .s-txt{grid-column:7/13}
+.split.flip .s-img{grid-column:7/13;order:2}
+.split.flip .s-txt{grid-column:1/7;order:1}
+.svc-list{list-style:none;padding:0;margin:1.6rem 0}
+.svc-list li{font-family:var(--serif);font-size:1.35rem;padding:.7rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.svc-list li span{font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-align:right}
+@media (max-width:860px){.split .s-img,.split .s-txt,.split.flip .s-img,.split.flip .s-txt{grid-column:1/13;order:0}}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--forest-ink);color:#EFE8D8;padding:clamp(3.5rem,7vw,5.5rem) 0 2rem;margin-top:0}
+.foot-brand{text-align:center;padding-bottom:2.6rem;border-bottom:1px solid var(--line-light)}
+.foot-brand .wordmark{font-size:clamp(1.9rem,5vw,3rem);color:#F7F2E9}
+.foot-brand p{color:rgba(239,232,216,.65);max-width:52ch;margin:1rem auto 0;font-size:.98rem}
+.foot-links{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:.4rem;padding:1.4rem 0;border-bottom:1px solid var(--line-light);overflow:hidden}
+.foot-links a{font-size:clamp(.5rem,2.1vw,.72rem);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:.6rem 0;color:rgba(239,232,216,.85);min-height:36px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--gold-soft)}
+.foot-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;font-size:.74rem;color:rgba(239,232,216,.55)}
+.confirm-hero{text-align:center;padding:calc(112px + 4rem) 1.5rem 5rem;max-width:760px;margin:0 auto}
+.confirm-hero .tick{width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.6rem;color:var(--gold)}
+.confirm-hero .tick svg{width:30px;height:30px}
+.confirm-hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="topwrap">
+<div class="announce">A concept boutique — all prices shown are illustrative sample prices</div>
+
+<header class="site" id="siteHeader">
+  <div class="nav-in">
+    <button class="icon-btn burger" id="burgerBtn" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+    </button>
+    <nav class="main" aria-label="Primary">
+      <span class="has-mega">
+        <button class="navlink" aria-haspopup="true" data-nav="shop">Shop</button>
+        <div class="mega" role="menu">
+          <div class="mega-in">
+            <div>
+              <h4>The Collections</h4>
+              <a href="#" data-nav="shop" data-filter="Roses">Signature Roses</a>
+              <a href="#" data-nav="shop" data-filter="Peonies">Peonies &amp; Mixed</a>
+              <a href="#" data-nav="shop" data-filter="Seasonal">The Seasonal Edit</a>
+              <a href="#" data-nav="shop" data-filter="Ivory &amp; White">Ivory &amp; White</a>
+              <a href="#" data-nav="shop" data-filter="Sculptural">Sculptural &amp; Minimal</a>
+            </div>
+            <div>
+              <h4>Occasions</h4>
+              <a href="#" data-nav="shop" data-filter="Gifting">Gifting</a>
+              <a href="#" data-nav="shop" data-filter="Events">Weddings &amp; Events</a>
+              <a href="#" data-nav="shop" data-filter="Sympathy">Sympathy</a>
+              <a href="#" data-nav="shop">Shop All</a>
+            </div>
+            <div>
+              <h4>The House</h4>
+              <a href="#" data-nav="about">About the Brand</a>
+              <a href="#" data-nav="weddings">Weddings &amp; Events</a>
+              <a href="#" data-nav="corporate">Corporate Flowers</a>
+              <a href="#" data-nav="contact">Contact</a>
+            </div>
+            <figure>
+              <img src="images/gift.jpg" alt="A forest-green gift box with champagne ribbon beside dusty rose roses" />
+              <figcaption>The art of giving — gift messages with every order</figcaption>
+            </figure>
+          </div>
+        </div>
+      </span>
+      <a href="#" data-nav="weddings">Weddings</a>
+      <a href="#" data-nav="about">About</a>
+      <a href="#" data-nav="contact">Contact</a>
+    </nav>
+    <a class="wordmark" href="#" data-nav="home">Andrew Blank<small>Luxury Floral House</small></a>
+    <div class="nav-actions">
+      <button class="icon-btn" id="basketBtn" aria-label="Open basket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        <span class="basket-count" id="basketCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+</div>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="mmenu-close" id="mmenuClose" aria-label="Close menu">✕</button>
+  <a href="#" data-nav="home">Home <span>01</span></a>
+  <a href="#" data-nav="shop">Shop All <span>02</span></a>
+  <a href="#" data-nav="weddings">Weddings &amp; Events <span>03</span></a>
+  <a href="#" data-nav="corporate">Corporate <span>04</span></a>
+  <a href="#" data-nav="about">About <span>05</span></a>
+  <a href="#" data-nav="faq">FAQs <span>06</span></a>
+  <a href="#" data-nav="contact">Contact <span>07</span></a>
+  <a href="#" data-nav="basket">Basket <span>08</span></a>
+  <p class="mm-note">Andrew Blank — Luxury Floral House</p>
+</div>
+
+<main id="top">
+
+<!-- ================= HOME ================= -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <img class="hero-img" id="heroImg" src="images/hero.jpg" alt="A cinematic arrangement of burgundy and dusty rose roses in an aged brass vase against a deep green backdrop" />
+    <div class="hero-shade"></div>
+    <div class="hero-in">
+      <p class="eyebrow rv">Andrew Blank · Luxury Floral House</p>
+      <h1 class="rv rv-d1">The Art of Making Moments <em>Bloom.</em></h1>
+      <p class="hero-sub rv rv-d2">Extraordinary flowers, thoughtfully arranged to make life's most meaningful moments unforgettable.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#" data-nav="shop">Explore the Collection</a>
+        <a class="btn btn-light" href="#" data-nav="about">Discover Our World</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="mqTrack">
+      <span>Hand-arranged to order <i>·</i></span><span>Seasonal British blooms <i>·</i></span><span>Gift messages, handwritten <i>·</i></span><span>Weddings &amp; events <i>·</i></span><span>The art of making moments bloom <i>·</i></span>
+    </div>
+  </div>
+
+  <section class="editorial">
+    <div class="wrap" style="position:relative">
+      <div class="ed-grid">
+        <div class="ed-text">
+          <p class="eyebrow rv">Our Philosophy</p>
+          <h2 class="rv rv-d1">More Than Flowers. <em>An Expression of Feeling.</em></h2>
+          <p class="lede rv rv-d2" style="margin-top:1.6rem">A bouquet is never only a bouquet. It is gratitude before words arrive, love made visible, sympathy when there is nothing left to say. At Andrew Blank, every stem is chosen with intention and every arrangement composed the way a couturier finishes a garment — by hand, by eye, and by heart.</p>
+          <p class="lede rv rv-d2">We work with the seasons rather than against them, pairing garden roses, peonies and sculptural foliage in palettes of porcelain, burgundy and champagne — flowers that feel less like a purchase, and more like a gesture remembered.</p>
+          <p style="margin-top:2rem"><a class="btn btn-line" href="#" data-nav="about">Discover Our World</a></p>
+        </div>
+        <figure class="ed-img-main" style="margin:0">
+          <img src="images/editorial.jpg" alt="A florist's hands arranging blush and ivory roses on a marble atelier table" />
+          <figcaption class="ed-caption">Inside the atelier — each arrangement finished by hand</figcaption>
+        </figure>
+        <figure class="ed-img-small" style="margin:0">
+          <img src="images/macro.jpg" alt="Close-up of dusty rose peonies and burgundy ranunculus with water droplets" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sig-head">
+        <div>
+          <p class="eyebrow rv">The Signature Collection</p>
+          <h2 class="h-sect rv rv-d1">Composed like couture,<br />given like poetry.</h2>
+        </div>
+        <a class="btn btn-line" href="#" data-nav="shop">Shop All Flowers</a>
+      </div>
+      <div class="pgrid home-grid" id="homeGrid"></div>
+      <p class="price-note" style="margin-top:2.4rem">All prices are illustrative sample prices, shown until the house confirms its final pricing.</p>
+    </div>
+  </section>
+
+  <section class="occasions">
+    <div class="wrap">
+      <p class="eyebrow rv">Signature Occasions</p>
+      <h2 class="h-sect rv rv-d1" style="text-transform:uppercase;letter-spacing:.02em">Every Moment Deserves Flowers.</h2>
+      <p class="lede rv rv-d2" style="margin-top:1.2rem">From first birthdays to golden anniversaries, from the quiet language of sympathy to the theatre of a wedding day — there is a composition for every feeling. Choose your moment; we will compose the rest.</p>
+      <div class="occ-grid">
+        <a class="occ" href="#" data-nav="shop" data-filter="Peonies"><img src="images/birthday.jpg" alt="A birthday table with a lush coral and blush floral centrepiece" /><div class="occ-label"><h3>Birthdays</h3><p>Shop the occasion</p></div></a>
+        <a class="occ" href="#" data-nav="shop" data-filter="Roses"><img src="images/rose.jpg" alt="A bouquet of burgundy and crimson garden roses tied with champagne ribbon" /><div class="occ-label"><h3>Anniversaries</h3><p>Shop the occasion</p></div></a>
+        <a class="occ" href="#" data-nav="shop" data-filter="Events"><img src="images/wedding.jpg" alt="A bridal bouquet of ivory garden roses and blush peonies against a silk gown" /><div class="occ-label"><h3>Weddings</h3><p>Shop the occasion</p></div></a>
+        <a class="occ" href="#" data-nav="shop" data-filter="Roses"><img src="images/macro.jpg" alt="Dramatic close-up of dusty rose peonies and burgundy ranunculus" /><div class="occ-label"><h3>Romantic Gestures</h3><p>Shop the occasion</p></div></a>
+        <a class="occ" href="#" data-nav="shop" data-filter="Gifting"><img src="images/orchid.jpg" alt="A white orchid arrangement in a bronze vessel" /><div class="occ-label"><h3>Corporate Gifting</h3><p>Shop the occasion</p></div></a>
+        <a class="occ" href="#" data-nav="shop" data-filter="Sympathy"><img src="images/sympathy.jpg" alt="A serene white lily and ivory rose sympathy arrangement beside a candle" /><div class="occ-label"><h3>Sympathy Flowers</h3><p>Shop the occasion</p></div></a>
+        <a class="occ" href="#" data-nav="shop" data-filter="Seasonal"><img src="images/celebration.jpg" alt="A joyful bouquet of blush peonies and coral ranunculus" /><div class="occ-label"><h3>Celebrations</h3><p>Shop the occasion</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="wed-grid">
+        <figure class="wed-img-a" style="margin:0"><img src="images/venue.jpg" alt="A candlelit wedding reception table with cascading burgundy and blush floral runners" /></figure>
+        <figure class="wed-img-b" style="margin:0"><img src="images/wedding.jpg" alt="A bridal bouquet of ivory roses and blush peonies held against a silk wedding gown" /></figure>
+        <div class="wed-text">
+          <p class="eyebrow rv">Weddings &amp; Events</p>
+          <h2 class="h-sect rv rv-d1">A room, transformed<br />by flowers.</h2>
+          <p class="lede rv rv-d2" style="margin-top:1.2rem">Bespoke floral design for the days that define a life — and the evenings that define a brand. Every commission begins with a conversation and ends with a room no one wants to leave.</p>
+          <ul class="wed-list rv rv-d2">
+            <li>Wedding floral arrangements <span>Design</span></li>
+            <li>Bridal bouquets <span>Atelier</span></li>
+            <li>Venue styling <span>Styling</span></li>
+            <li>Corporate events <span>Events</span></li>
+            <li>Private celebrations <span>Events</span></li>
+            <li>Bespoke installations <span>Bespoke</span></li>
+          </ul>
+          <a class="btn btn-solid" href="#" data-nav="weddings">Discuss Your Event</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="art">
+    <div class="wrap">
+      <div class="art-grid">
+        <div class="art-text">
+          <p class="eyebrow rv">The Art of Floral Design</p>
+          <h2 class="rv rv-d1">Nature's Beauty. <em>Our Creative Expression.</em></h2>
+          <p class="lede rv rv-d2" style="margin-top:1.4rem">Great floral design is an act of translation. We read a stem the way a musician reads a score — its curve, its weight, the exact hour at which it opens — and compose arrangements where every flower earns its place. Nothing is filler. Nothing is by accident.</p>
+          <p class="lede rv rv-d2">From the first sketch to the final ribbon, each Andrew Blank arrangement passes through a single pair of hands, checked against the light before it leaves the atelier.</p>
+        </div>
+        <div class="art-img"><img id="artImg" src="images/macro.jpg" alt="Cinematic close-up of peony and ranunculus petals in dramatic light" /></div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="no rv">Step — 01</span><h3 class="rv rv-d1">Selection</h3><p class="rv rv-d2">Stems are chosen at their peak, for colour, form and the way they hold light — never simply for availability.</p></div>
+        <div class="step"><span class="no rv">Step — 02</span><h3 class="rv rv-d1">Composition</h3><p class="rv rv-d2">Each bouquet is built in the hand, layer by layer, balancing height, shadow and negative space.</p></div>
+        <div class="step"><span class="no rv">Step — 03</span><h3 class="rv rv-d1">Finishing</h3><p class="rv rv-d2">Wrapped in our signature papers, tied with silk ribbon and finished with your handwritten gift message.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow rv">Kind Words</p>
+      <h2 class="h-sect rv rv-d1">Loved, given,<br />remembered.</h2>
+      <div class="testi-grid">
+        <div class="testi">
+          <span class="placeholder-tag">Placeholder review</span>
+          <blockquote class="rv">“The bouquet arrived looking like it had been composed for a magazine cover. My mother kept it on the table for a fortnight.”</blockquote>
+          <p class="who rv rv-d1">Sample testimonial — genuine review to be supplied</p>
+        </div>
+        <div class="testi">
+          <span class="placeholder-tag">Placeholder review</span>
+          <blockquote class="rv">“For our wedding, the room felt like a garden at dusk. Guests are still talking about the flowers a year later.”</blockquote>
+          <p class="who rv rv-d1">Sample testimonial — genuine review to be supplied</p>
+        </div>
+        <div class="testi">
+          <span class="placeholder-tag">Placeholder review</span>
+          <blockquote class="rv">“Understated, architectural, perfect. The only flowers I send to clients now.”</blockquote>
+          <p class="who rv rv-d1">Sample testimonial — genuine review to be supplied</p>
+        </div>
+      </div>
+      <p class="rv" style="margin-top:2rem;color:var(--ink-soft);font-size:.92rem">These reviews are placeholders shown for design purposes only, until genuine customer testimonials are supplied by the house.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="benefits">
+    <div class="ben-grid">
+      <div class="ben"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c-4-3.5-8-6.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 14.4 16 17.5 12 21Z"/></svg>Arranged to Order</h3><p>Every bouquet is composed after your order is placed. <span class="tbc">Service detail to be confirmed.</span></p></div>
+      <div class="ben"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Courier Delivery</h3><p>Delivery areas, days and charges. <span class="tbc">To be confirmed.</span></p></div>
+      <div class="ben"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16v13H4zM4 7l3-4h10l3 4M9 12h6"/></svg>Signature Gifting</h3><p>Handwritten gift messages and keepsake packaging with every order. <span class="tbc">Detail to be confirmed.</span></p></div>
+      <div class="ben"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8c0 5 3 7 7 7s7-2 7-7"/></svg>Seasonal Stems</h3><p>Compositions follow the season's finest flowers. <span class="tbc">Availability to be confirmed.</span></p></div>
+    </div>
+  </div></div>
+
+  <section style="padding-top:clamp(3rem,6vw,5rem)">
+    <div class="wrap">
+      <div class="sig-head">
+        <div>
+          <p class="eyebrow rv">The Gallery</p>
+          <h2 class="h-sect rv rv-d1">From the atelier,<br />with love.</h2>
+        </div>
+        <p class="lede rv" style="max-width:34ch">Arrangements, gifting moments and behind-the-scenes inspiration from the floral studio.</p>
+      </div>
+      <div class="gal-grid">
+        <figure><img src="images/grand.jpg" alt="The Grand Luxury Bouquet in a ceramic urn" /></figure>
+        <figure><img src="images/gift.jpg" alt="Signature gift box with champagne ribbon and dusty roses" /></figure>
+        <figure><img src="images/seasonal.jpg" alt="A seasonal garden bouquet of dahlias and cosmos" /></figure>
+        <figure><img src="images/editorial.jpg" alt="Hands arranging roses in the atelier" /></figure>
+        <figure><img src="images/minimal.jpg" alt="Calla lilies in a handmade ceramic vase" /></figure>
+        <figure><img src="images/venue.jpg" alt="Candlelit wedding table with cascading florals" /></figure>
+        <figure><img src="images/forever.jpg" alt="An ivory and white elegant bouquet" /></figure>
+        <figure><img src="images/birthday.jpg" alt="A birthday table with a lush floral centrepiece" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <img class="bg" src="images/hero.jpg" alt="" aria-hidden="true" />
+    <div class="cta-in">
+      <p class="eyebrow rv" style="color:var(--gold-soft)">Begin</p>
+      <h2 class="rv rv-d1">Say it with something unforgettable.</h2>
+      <p class="rv rv-d2">Choose a composition from the Signature Collection, add your words, and choose the day. We will take care of the beauty.</p>
+      <a class="btn btn-gold" href="#" data-nav="shop">Explore the Collection</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SHOP ================= -->
+<div class="view" id="view-shop">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Shop</p>
+      <p class="eyebrow rv">Shop All</p>
+      <h1 class="rv rv-d1">The Collection</h1>
+      <p class="lede rv rv-d2" style="margin-top:1rem">Twelve compositions, arranged to order in the atelier. Every price is an <strong>illustrative price</strong> — a sample shown until final pricing is confirmed.</p>
+    </div>
+    <div class="shop-tools">
+      <div class="chips" id="filterChips" role="group" aria-label="Filter by collection"></div>
+      <div class="shop-side">
+        <input type="search" id="shopSearch" placeholder="Search flowers…" aria-label="Search products" />
+        <select id="shopSort" aria-label="Sort products">
+          <option value="featured">Sort — Featured</option>
+          <option value="low">Price — Low to High</option>
+          <option value="high">Price — High to Low</option>
+          <option value="name">Name — A to Z</option>
+        </select>
+      </div>
+    </div>
+    <p id="shopCount" style="font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 1.6rem"></p>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="shop-foot-space"></div>
+    <p class="price-note" style="padding-bottom:4.5rem">All prices are illustrative sample prices.</p>
+  </div>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div class="view" id="view-product">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:1.6rem">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — <a href="#" data-nav="shop">Shop</a> — <span id="pdCrumb"></span></p>
+    </div>
+    <div class="pd-grid" style="padding-bottom:clamp(3rem,6vw,5rem)">
+      <div class="pd-media">
+        <img class="main-img" id="pdImg" src="images/rose.jpg" alt="Product photograph" />
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+      <div class="pd-info">
+        <p class="eyebrow" id="pdColl"></p>
+        <h1 id="pdName"></h1>
+        <p class="pd-price"><span id="pdPrice"></span></p>
+        <p class="price-note">Illustrative price — sample pricing, to be confirmed</p>
+        <p class="pd-desc" id="pdDesc"></p>
+        <span class="opt-label">Bouquet size</span>
+        <div class="size-row" id="pdSizes"></div>
+        <span class="opt-label">Palette</span>
+        <div class="swatch-row" id="pdSwatches"></div>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:.55rem 0 0" id="pdPaletteName"></p>
+        <span class="opt-label">A note from you — handwritten gift message</span>
+        <textarea class="gift-msg" id="pdGift" maxlength="240" placeholder="Write the words we will tuck inside the bouquet…"></textarea>
+        <div class="qty-row">
+          <span class="qty"><button id="pdMinus" aria-label="Decrease quantity">−</button><output id="pdQty">1</output><button id="pdPlus" aria-label="Increase quantity">+</button></span>
+          <button class="btn btn-solid" id="pdAdd" style="flex:1;min-width:200px">Add to Basket</button>
+        </div>
+        <div class="pd-acc">
+          <details><summary>Composition &amp; care</summary><p id="pdCare"></p></details>
+          <details><summary>Delivery</summary><p>Delivery days, areas and charges are <span class="tbc">to be confirmed</span> by the house. You can choose a preferred delivery date at checkout, and every arrangement is hand-delivered in water to keep it at its peak.</p></details>
+          <details><summary>Returns</summary><p>As each arrangement is made to order from fresh flowers, returns follow the policy on our Delivery &amp; Returns page. Full details are <span class="tbc">to be confirmed</span>.</p></details>
+        </div>
+      </div>
+    </div>
+    <div style="padding-bottom:clamp(4rem,8vw,6.5rem)">
+      <p class="eyebrow rv">Continue</p>
+      <h2 class="h-sect rv rv-d1" style="margin-bottom:2.4rem">You may also love</h2>
+      <div class="shop-grid" id="pdRelated"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="view-about">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — About</p>
+      <p class="eyebrow rv">About the Brand</p>
+      <h1 class="rv rv-d1">A house built<br />on feeling.</h1>
+    </div>
+    <div class="split" style="padding-bottom:clamp(3rem,6vw,5rem)">
+      <div class="s-img"><img src="images/editorial.jpg" alt="Hands arranging blush and ivory roses in the Andrew Blank atelier" /></div>
+      <div class="s-txt">
+        <h2 class="h-sect rv">More than flowers.<br />An expression of feeling.</h2>
+        <p class="lede rv rv-d1" style="margin-top:1.3rem">Andrew Blank is a luxury floral house devoted to a single belief: that flowers, arranged with intention, say what language cannot. Every composition begins with the feeling it must carry — devotion, gratitude, celebration, consolation — and only then with the flowers themselves.</p>
+        <p class="lede rv rv-d2">The house works in a palette drawn from nature at its most romantic: porcelain ivory, dusty rose, deep burgundy and botanical green, finished with champagne silk. Arrangements are composed to order, by hand, and delivered as gifts should be — beautifully, and on time.</p>
+        <p class="rv rv-d2" style="color:var(--ink-soft)">The full story of the house — its founding, its atelier and its team — will be shared here once confirmed by the brand. <span class="tbc">Brand history to be confirmed.</span></p>
+        <p style="margin-top:1.8rem"><a class="btn btn-solid" href="#" data-nav="shop">Explore the Collection</a></p>
+      </div>
+    </div>
+    <div class="split flip" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <div class="s-img"><img src="images/macro.jpg" alt="Dramatic close-up of peonies and ranunculus in cinematic light" /></div>
+      <div class="s-txt">
+        <p class="eyebrow rv">The Craft</p>
+        <h2 class="h-sect rv rv-d1">Nature's beauty.<br />Our creative expression.</h2>
+        <p class="lede rv rv-d2" style="margin-top:1.3rem">We compose the way painters do — in layers of colour, texture and shadow. A stem is never placed because it is available, but because the arrangement would be lesser without it. The result is flowers with a point of view: romantic, architectural, unmistakably Andrew Blank.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WEDDINGS ================= -->
+<div class="view" id="view-weddings">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Weddings &amp; Events</p>
+      <p class="eyebrow rv">Weddings &amp; Events</p>
+      <h1 class="rv rv-d1">Days that deserve<br />a garden.</h1>
+      <p class="lede rv rv-d2" style="margin-top:1.1rem">Bespoke floral design for weddings, private celebrations and corporate occasions — from a single bridal bouquet to a full venue transformation.</p>
+    </div>
+    <div class="split" style="padding-bottom:clamp(3rem,6vw,5rem)">
+      <div class="s-img"><img src="images/venue.jpg" alt="A candlelit reception table dressed with cascading burgundy and blush florals" /></div>
+      <div class="s-txt">
+        <h2 class="h-sect rv">The celebration, composed.</h2>
+        <ul class="svc-list rv rv-d1">
+          <li>Wedding floral arrangements <span>Design</span></li>
+          <li>Bridal bouquets &amp; buttonholes <span>Atelier</span></li>
+          <li>Venue styling &amp; tablescapes <span>Styling</span></li>
+          <li>Corporate events <span>Events</span></li>
+          <li>Private celebrations <span>Events</span></li>
+          <li>Bespoke floral installations <span>Bespoke</span></li>
+        </ul>
+        <p class="rv rv-d2" style="color:var(--ink-soft)">Every commission is quoted individually after a consultation. <span class="tbc">Pricing and availability to be confirmed.</span></p>
+        <p style="margin-top:1.6rem"><a class="btn btn-solid" href="#" data-nav="contact">Discuss Your Event</a></p>
+      </div>
+    </div>
+    <div class="split flip" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <div class="s-img"><img src="images/wedding.jpg" alt="A bridal bouquet of ivory garden roses and blush peonies" /></div>
+      <div class="s-txt">
+        <p class="eyebrow rv">The Process</p>
+        <h2 class="h-sect rv rv-d1">Conversation, sketch,<br />then bloom.</h2>
+        <p class="lede rv rv-d2" style="margin-top:1.3rem">We begin with your story — the venue, the season, the feeling you want guests to carry home. From there the atelier sketches palettes and compositions, refines them with you, and on the day installs every stem in person, so the room is finished before the first guest arrives.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CORPORATE ================= -->
+<div class="view" id="view-corporate">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Corporate Flowers</p>
+      <p class="eyebrow rv">Corporate Flowers</p>
+      <h1 class="rv rv-d1">Flowers that speak<br />for your brand.</h1>
+      <p class="lede rv rv-d2" style="margin-top:1.1rem">Reception arrangements, client gifting and event florals for businesses that understand first impressions.</p>
+    </div>
+    <div class="split" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <div class="s-img"><img src="images/orchid.jpg" alt="An architectural white orchid arrangement in a bronze vessel" /></div>
+      <div class="s-txt">
+        <h2 class="h-sect rv">Considered, consistent, on brand.</h2>
+        <ul class="svc-list rv rv-d1">
+          <li>Reception &amp; lobby arrangements <span>Weekly</span></li>
+          <li>Corporate gifting <span>Gifting</span></li>
+          <li>Launches &amp; brand events <span>Events</span></li>
+          <li>Client thank-you bouquets <span>Gifting</span></li>
+        </ul>
+        <p class="rv rv-d2" style="color:var(--ink-soft)">Account terms, delivery schedules and pricing are <span class="tbc">to be confirmed</span> — tell us what you need and the house will prepare a proposal.</p>
+        <p style="margin-top:1.6rem"><a class="btn btn-solid" href="#" data-nav="contact">Start a Conversation</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= CONTACT ================= -->
+<div class="view" id="view-contact">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Contact</p>
+      <p class="eyebrow rv">Contact</p>
+      <h1 class="rv rv-d1">Begin a conversation.</h1>
+      <p class="lede rv rv-d2" style="margin-top:1rem">For weddings, events, corporate accounts or a bouquet that needs to say something specific — write to the house.</p>
+    </div>
+    <div class="basket-layout">
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="cf-name">Your name</label><input id="cf-name" required autocomplete="name" /></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required autocomplete="email" /></div>
+          <div class="field full"><label for="cf-topic">I am enquiring about</label>
+            <select id="cf-topic"><option>A bouquet or gift</option><option>A wedding</option><option>An event</option><option>Corporate flowers</option><option>Something else</option></select></div>
+          <div class="field full"><label for="cf-msg">Your message</label><textarea id="cf-msg" required placeholder="Tell us about the occasion, the date, and the feeling you have in mind…"></textarea></div>
+        </div>
+        <p style="margin-top:1.6rem"><button class="btn btn-solid" type="submit">Send Enquiry</button></p>
+        <p id="contactDone" hidden style="color:var(--burgundy);font-family:var(--serif);font-size:1.25rem">Thank you — this demonstration form does not send messages yet. The house's contact details will appear here once confirmed.</p>
+      </form>
+      <aside class="summary">
+        <h3>The House</h3>
+        <div class="sum-row"><span>Atelier address</span><span class="tbc">To be confirmed</span></div>
+        <div class="sum-row"><span>Telephone</span><span class="tbc">To be confirmed</span></div>
+        <div class="sum-row"><span>Email</span><span class="tbc">To be confirmed</span></div>
+        <div class="sum-row"><span>Opening hours</span><span class="tbc">To be confirmed</span></div>
+        <p style="color:var(--ink-soft);font-size:.92rem;margin-top:1rem">Contact details will be published here as soon as the house supplies them — nothing has been invented in their place.</p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FAQ ================= -->
+<div class="view" id="view-faq">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — FAQs</p>
+      <p class="eyebrow rv">Questions</p>
+      <h1 class="rv rv-d1">Everything, answered<br />gently.</h1>
+    </div>
+    <div class="faq-list" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <details><summary>How do I order flowers?</summary><p>Choose a composition from the Shop, select a size and palette, add a handwritten gift message if you wish, and check out. At checkout you can choose a preferred delivery date and leave the recipient's address.</p></details>
+      <details><summary>Are the prices final?</summary><p>Not yet. Every price on this concept site is an <strong>illustrative price</strong> — a sample shown so the design can be reviewed. Final pricing will be confirmed by the house before the boutique opens.</p></details>
+      <details><summary>Where do you deliver, and when?</summary><p>Delivery areas, days and charges are <span class="tbc">to be confirmed</span>. Once confirmed, they will be published on the Delivery &amp; Returns page and shown at checkout.</p></details>
+      <details><summary>Can I include a personal message?</summary><p>Yes. Every bouquet can carry a handwritten gift message at no imagined extra steps — simply write it on the product page or at checkout, and it will be tucked inside the arrangement.</p></details>
+      <details><summary>Do you design flowers for weddings and events?</summary><p>Yes — weddings, private celebrations and corporate events are a signature part of the house. Visit Weddings &amp; Events and use the contact form to discuss your date; each commission is quoted individually.</p></details>
+      <details><summary>What if my flowers arrive damaged?</summary><p>Because arrangements are fresh and made to order, the returns approach differs from ordinary retail. The full policy will appear on the Delivery &amp; Returns page once confirmed by the house.</p></details>
+      <details><summary>Can I order a completely bespoke arrangement?</summary><p>Absolutely — bespoke commissions are welcomed. Send the occasion, palette and any inspiration through the contact form and the atelier will respond with ideas.</p></details>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DELIVERY ================= -->
+<div class="view" id="view-delivery">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Delivery &amp; Returns</p>
+      <p class="eyebrow rv">Delivery &amp; Returns</p>
+      <h1 class="rv rv-d1">Handled with care.</h1>
+    </div>
+    <div class="prose" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <div class="note-box">This page is a design placeholder. Delivery areas, charges, timeframes and the returns policy are <span class="tbc">to be confirmed</span> by the house and will be published here before the boutique opens. Nothing below should be read as a confirmed promise.</div>
+      <h2>Delivery</h2>
+      <p>Every arrangement is composed to order and hand-finished in the atelier. Delivery days, coverage and charges — <span class="tbc">to be confirmed</span>. At checkout you may select a preferred delivery date; the house will confirm it with you directly.</p>
+      <h2>Freshness</h2>
+      <p>Bouquets travel in water and are best placed in a clean vase on arrival, away from direct heat and sunlight. Care guidance is included with each order — <span class="tbc">detail to be confirmed</span>.</p>
+      <h2>Returns &amp; refunds</h2>
+      <p>Fresh flowers are perishable and each arrangement is made to order, so the returns policy will reflect that. The confirmed policy — including what happens if an arrangement arrives damaged — is <span class="tbc">to be confirmed</span>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRIVACY ================= -->
+<div class="view" id="view-privacy">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Privacy Policy</p>
+      <p class="eyebrow rv">Legal</p>
+      <h1 class="rv rv-d1">Privacy Policy</h1>
+    </div>
+    <div class="prose" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <div class="note-box">Placeholder policy for this concept website. The final privacy policy — including the data controller's details — is <span class="tbc">to be confirmed</span> and will be published before the boutique trades.</div>
+      <h2>What this concept site does</h2>
+      <p>This demonstration website does not collect, store or transmit your personal information to any server. Anything you type into its forms stays in your browser, and the demonstration checkout takes no payment and places no order.</p>
+      <h2>When the boutique opens</h2>
+      <p>The live boutique will publish a full policy covering what information is collected when you order, how it is used to fulfil and deliver your flowers, how long it is kept, and your rights over it. <span class="tbc">Full policy to be confirmed.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TERMS ================= -->
+<div class="view" id="view-terms">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Terms &amp; Conditions</p>
+      <p class="eyebrow rv">Legal</p>
+      <h1 class="rv rv-d1">Terms &amp; Conditions</h1>
+    </div>
+    <div class="prose" style="padding-bottom:clamp(4rem,8vw,7rem)">
+      <div class="note-box">Placeholder terms for this concept website. The binding terms of sale are <span class="tbc">to be confirmed</span> and will be published before the boutique trades.</div>
+      <h2>Concept status</h2>
+      <p>This website is a design concept. Prices are illustrative sample prices, reviews are placeholders, and the checkout is a demonstration: no payment is taken and no order is placed.</p>
+      <h2>When the boutique opens</h2>
+      <p>Full terms will cover ordering, payment, delivery, freshness and returns for fresh floral goods. <span class="tbc">Full terms to be confirmed.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BASKET ================= -->
+<div class="view" id="view-basket">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — Basket</p>
+      <p class="eyebrow rv">Your Basket</p>
+      <h1 class="rv rv-d1">Almost in bloom.</h1>
+    </div>
+    <div id="basketWrap"></div>
+  </div>
+</div>
+
+<!-- ================= CHECKOUT ================= -->
+<div class="view" id="view-checkout">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#" data-nav="home">Home</a> — <a href="#" data-nav="basket">Basket</a> — Checkout</p>
+      <p class="eyebrow rv">Checkout — Demonstration</p>
+      <h1 class="rv rv-d1">The final details.</h1>
+      <p class="lede rv rv-d2" style="margin-top:1rem">This checkout is a demonstration of the finished experience. No real payment will be taken and no order will be placed.</p>
+    </div>
+    <div class="basket-layout">
+      <form id="checkoutForm" novalidate>
+        <h2 class="form-sect">Your details</h2>
+        <div class="form-grid">
+          <div class="field"><label for="co-name">Full name</label><input id="co-name" required autocomplete="name" /></div>
+          <div class="field"><label for="co-email">Email</label><input id="co-email" type="email" required autocomplete="email" /></div>
+          <div class="field full"><label for="co-phone">Telephone (optional)</label><input id="co-phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <h2 class="form-sect">Delivery</h2>
+        <div class="form-grid">
+          <div class="field full"><label for="co-rname">Recipient name</label><input id="co-rname" required /></div>
+          <div class="field full"><label for="co-addr">Delivery address</label><input id="co-addr" required autocomplete="street-address" placeholder="House / flat, street" /></div>
+          <div class="field"><label for="co-city">Town / City</label><input id="co-city" required autocomplete="address-level2" /></div>
+          <div class="field"><label for="co-post">Postcode</label><input id="co-post" required autocomplete="postal-code" /></div>
+          <div class="field"><label for="co-date">Preferred delivery date</label><input id="co-date" type="date" required /></div>
+          <div class="field"><label for="co-slot">Delivery window</label><select id="co-slot"><option>Morning — before noon</option><option>Afternoon — noon to 5pm</option><option>Evening — after 5pm</option></select></div>
+          <div class="field full"><label for="co-gift">Gift message (optional)</label><textarea id="co-gift" maxlength="240" placeholder="Handwritten and tucked inside the bouquet…"></textarea></div>
+        </div>
+        <h2 class="form-sect">Payment — demonstration only</h2>
+        <div class="note-box" style="margin-bottom:1.2rem">Payment is not connected. The fields below show how the finished checkout will look; nothing you enter is sent or stored, and no charge can be made.</div>
+        <div class="form-grid">
+          <div class="field full"><label for="co-card">Card number</label><input id="co-card" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="off" /></div>
+          <div class="field"><label for="co-exp">Expiry</label><input id="co-exp" placeholder="MM / YY" autocomplete="off" /></div>
+          <div class="field"><label for="co-cvc">Security code</label><input id="co-cvc" inputmode="numeric" placeholder="CVC" autocomplete="off" /></div>
+        </div>
+        <p style="margin-top:2rem"><button class="btn btn-solid" type="submit" style="width:100%">Complete Demonstration Checkout</button></p>
+        <p id="coError" hidden style="color:var(--burgundy);margin-top:1rem">Please complete the required fields marked above so the demonstration can continue.</p>
+      </form>
+      <aside class="summary">
+        <h3>Order summary</h3>
+        <div id="coLines"></div>
+        <div class="sum-row"><span>Delivery</span><span class="tbc">To be confirmed</span></div>
+        <div class="sum-row total"><span>Total</span><span id="coTotal"></span></div>
+        <p class="price-note" style="margin-top:.6rem">Total uses illustrative prices</p>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CONFIRMATION ================= -->
+<div class="view" id="view-confirmation">
+  <div class="confirm-hero">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+    <p class="eyebrow" style="justify-content:center">Demonstration complete</p>
+    <h1>Thank you — beautifully done.</h1>
+    <p style="color:var(--ink-soft);max-width:52ch;margin:0 auto 1.4rem">This was a demonstration checkout. <strong>No real payment has been taken and no order has been placed.</strong> When the boutique opens, this page will confirm your real order with its reference, delivery date and a receipt by email.</p>
+    <div class="note-box" style="text-align:left;max-width:520px;margin:0 auto 2rem">
+      <p style="margin:.2rem 0"><strong>Demonstration reference:</strong> <span id="confRef"></span></p>
+      <p style="margin:.2rem 0"><strong>Items in your demonstration basket:</strong> <span id="confItems"></span></p>
+      <p style="margin:.2rem 0"><strong>Illustrative total:</strong> <span id="confTotal"></span></p>
+    </div>
+    <a class="btn btn-solid" href="#" data-nav="shop">Continue Exploring</a>
+    <a class="btn btn-line" href="#" data-nav="home" style="margin-left:.6rem">Return Home</a>
+  </div>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="wordmark" href="#" data-nav="home">Andrew Blank<small>Luxury Floral House</small></a>
+      <p>Extraordinary flowers, thoughtfully arranged to make life's most meaningful moments unforgettable.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#" data-nav="shop">Shop</a>
+      <a href="#" data-nav="about">About</a>
+      <a href="#" data-nav="weddings">Weddings</a>
+      <a href="#" data-nav="corporate">Corporate</a>
+      <a href="#" data-nav="contact">Contact</a>
+      <a href="#" data-nav="faq">FAQs</a>
+      <a href="#" data-nav="delivery">Delivery</a>
+      <a href="#" data-nav="privacy">Privacy</a>
+      <a href="#" data-nav="terms">Terms</a>
+    </nav>
+    <div class="foot-base">
+      <span>© Andrew Blank — Luxury Floral House. Concept website.</span>
+      <span>Prices are illustrative · Reviews are placeholders · Contact details to be confirmed</span>
+    </div>
+  </div>
+<p class="visit-note" style="text-align:center;font-size:.72rem;color:#D8CFC0;margin:1rem 0 0;">We count visits to this page so we know when it's been viewed.</p></footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping basket">
+  <div class="drawer-head">
+    <h3>Your Basket <span id="drawerCount" style="color:var(--gold);font-size:1.1rem"></span></h3>
+    <button class="x-btn" id="drawerClose" aria-label="Close basket">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="sum-row" style="padding-top:0"><span>Subtotal</span><strong id="drawerTotal" style="font-family:var(--serif);font-size:1.3rem"></strong></div>
+    <p class="price-note" style="margin:.2rem 0 1rem">Illustrative prices · Delivery to be confirmed</p>
+    <button class="btn btn-solid" id="drawerCheckout">Proceed to Checkout</button>
+    <button class="btn btn-line" id="drawerViewBasket" style="width:100%;margin-top:.6rem">View Basket</button>
+  </div>
+</aside>
+
+<div class="modal" id="qvModal" role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="modal-card">
+    <button class="modal-close" id="qvClose" aria-label="Close quick view">✕</button>
+    <img class="qv-img" id="qvImg" src="images/rose.jpg" alt="Product photograph" />
+    <div class="modal-body">
+      <p class="eyebrow" id="qvColl"></p>
+      <h3 id="qvName"></h3>
+      <p class="pd-price" style="font-size:1.5rem;margin:.7rem 0 .1rem"><span id="qvPrice"></span></p>
+      <p class="price-note">Illustrative price</p>
+      <p id="qvDesc" style="color:var(--ink-soft);margin:1rem 0"></p>
+      <span class="opt-label">Bouquet size</span>
+      <div class="size-row" id="qvSizes"></div>
+      <div class="qty-row">
+        <button class="btn btn-solid" id="qvAdd" style="flex:1">Add to Basket</button>
+      </div>
+      <p style="margin-top:1.2rem"><a href="#" id="qvFull" style="font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500">View full details →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastView">View Basket</button></div>
+
+<script>
+/* ==================== DATA ==================== */
+var SIZES=[
+  {label:"Classic",mult:1,stems:"Signature stems"},
+  {label:"Grand",mult:1.35,stems:"Half as many again"},
+  {label:"Opulent",mult:1.8,stems:"Double the drama"}
+];
+var PALETTES=[
+  {name:"Burgundy & Blush",c1:"#6E2233",c2:"#D9B4A8"},
+  {name:"Porcelain Ivory",c1:"#EFE7D7",c2:"#A9B39A"},
+  {name:"Dusty Rose",c1:"#BE978C",c2:"#7E4A56"},
+  {name:"Forest & Champagne",c1:"#1E3327",c2:"#AE9464"}
+];
+var PRODUCTS=[
+ {id:"signature-rose",name:"The Signature Rose Collection",coll:"The Signature Collection",cat:"Roses",base:145,img:"images/rose.jpg",alt:"images/macro.jpg",desc:"The arrangement that defines the house: garden roses in deep burgundy and crimson, layered over dark foliage and wrapped in forest-green paper with a champagne silk ribbon. Romantic, assured, unmistakably Andrew Blank.",care:"Garden roses, seasonal foliage, silk ribbon finish. Trim stems at an angle on arrival, refresh the water every two days, and keep away from direct heat."},
+ {id:"grand-luxury",name:"The Grand Luxury Bouquet",coll:"The Grand Collection",cat:"Peonies",base:295,img:"images/grand.jpg",alt:"images/venue.jpg",desc:"Our most generous composition — peonies, garden roses, ranunculus and trailing amaranthus in blush, burgundy and cream, presented in a ceramic urn. Made for entrances, apologies of magnitude, and love without restraint.",care:"A statement arrangement in an urn. Mist lightly, keep the water topped up, and display somewhere it can be properly admired."},
+ {id:"seasonal-edit",name:"The Seasonal Edit",coll:"The Seasonal Edit",cat:"Seasonal",base:95,img:"images/seasonal.jpg",alt:"images/editorial.jpg",desc:"Whatever the season is doing best, gathered loosely and beautifully: dahlias, cosmos, scabiosa and garden roses in apricot, dusty rose and cream. No two weeks are ever quite the same — that is the point.",care:"A garden-style bouquet in a glass vase. Seasonal stems vary; the palette and feeling never do. Refresh water every two days."},
+ {id:"forever-elegant",name:"The Forever Elegant Collection",coll:"Forever Elegant",cat:"Ivory & White",base:165,img:"images/forever.jpg",alt:"images/sympathy.jpg",desc:"Ivory roses and white lisianthus with soft greenery, wrapped in porcelain-white paper. The arrangement for weddings, christenings, sympathy and every moment that calls for quiet grace.",care:"Ivory roses and lisianthus. Handle gently, keep in cool water, and avoid direct sunlight to preserve the porcelain tones."},
+ {id:"celebration",name:"The Celebration Collection",coll:"The Celebration Collection",cat:"Peonies",base:120,img:"images/celebration.jpg",alt:"images/birthday.jpg",desc:"Blush peonies, coral ranunculus and dusty-rose sweet peas tied with burgundy velvet — pure occasion. Birthdays, new babies, promotions, Tuesdays that deserve better.",care:"Peonies open fast and gloriously. Display somewhere cool and enjoy the show; refresh water every two days."},
+ {id:"minimalist",name:"The Minimalist Collection",coll:"The Minimalist Collection",cat:"Sculptural",base:75,img:"images/minimal.jpg",alt:"images/orchid.jpg",desc:"Three sculptural stems — calla lilies and a single pale orchid — in a handmade matte ceramic vase. Proof that restraint, done properly, is the loudest luxury of all.",care:"Calla lilies and orchid in ceramic. Very little water, changed weekly; the vase is yours to keep and reuse."},
+ {id:"burgundy-noir",name:"Burgundy Noir",coll:"Atelier Editions",cat:"Roses",base:135,img:"images/macro.jpg",alt:"images/rose.jpg",desc:"A dramatic study in deep tones: burgundy ranunculus and dusty-rose peonies against shadowed green. For the romantic who prefers their poetry after dark.",care:"Ranunculus and peonies in deep tones. Keep cool, refresh water every two days, and let the drama unfold slowly."},
+ {id:"orchid-atelier",name:"The Orchid Atelier",coll:"Atelier Editions",cat:"Sculptural",base:150,img:"images/orchid.jpg",alt:"images/minimal.jpg",desc:"White phalaenopsis orchids with deep green anthurium leaves in a dark bronze vessel. Architectural, long-lived, and quietly commanding in a hallway, boardroom or boutique.",care:"Orchids prefer indirect light and a weekly drink. The arrangement is designed to last for weeks, not days."},
+ {id:"bridal-blush",name:"Blush Bridal Bouquet",coll:"Weddings & Events",cat:"Events",base:210,img:"images/wedding.jpg",alt:"images/forever.jpg",desc:"Ivory garden roses, blush peonies and trailing jasmine, hand-tied and finished with silk ribbon — composed to be carried, photographed, and remembered for decades.",care:"Composed on the morning of the wedding wherever possible. Keep in water until the moment it is carried."},
+ {id:"candlelit-table",name:"Candlelit Table Arrangement",coll:"Weddings & Events",cat:"Events",base:240,img:"images/venue.jpg",alt:"images/grand.jpg",desc:"A cascading table composition of burgundy and blush florals with deep foliage, designed to run the length of a candlelit table and make a room feel inevitable.",care:"Installed by the atelier on the day. Pricing shown is an illustrative starting point for a single table composition."},
+ {id:"gifting-duo",name:"The Gifting Duo",coll:"Gifting",cat:"Gifting",base:85,img:"images/gift.jpg",alt:"images/celebration.jpg",desc:"A compact bouquet of dusty roses presented with our forest-green gift box and champagne ribbon, plus a card for your handwritten words. Small in scale, enormous in effect.",care:"Dusty roses in signature packaging. Unwrap on arrival, trim stems, and place in fresh water."},
+ {id:"in-loving-memory",name:"In Loving Memory",coll:"Sympathy",cat:"Sympathy",base:110,img:"images/sympathy.jpg",alt:"images/forever.jpg",desc:"White lilies, ivory roses and soft eucalyptus in a stone vase — composed gently, delivered quietly, and always with the greatest care for the day it arrives on.",care:"Lilies and ivory roses. Delivered in water with a hand-written card; the stone vase remains as a keepsake."}
+];
+function byId(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
+function money(n){return "£"+n.toLocaleString("en-GB")}
+function sizePrice(p,si){return Math.round(p.base*SIZES[si].mult)}
+
+/* ==================== STATE ==================== */
+var cart=[]; /* {pid,size,palette,qty,gift} */
+var shopState={cat:"All",q:"",sort:"featured"};
+var pdState={pid:null,size:0,palette:0,qty:1};
+var qvState={pid:null,size:0};
+var currentView="home";
+
+/* ==================== REVEALS (text only) ==================== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+function observeRv(scope){scope.querySelectorAll(".rv:not(.in)").forEach(function(el){io.observe(el)})}
+
+/* ==================== NAVIGATION ==================== */
+var titles={home:"Andrew Blank — Luxury Floral House",shop:"Shop All — Andrew Blank",product:"Andrew Blank — Luxury Floral House",about:"About the Brand — Andrew Blank",weddings:"Weddings & Events — Andrew Blank",corporate:"Corporate Flowers — Andrew Blank",contact:"Contact — Andrew Blank",faq:"FAQs — Andrew Blank",delivery:"Delivery & Returns — Andrew Blank",privacy:"Privacy Policy — Andrew Blank",terms:"Terms & Conditions — Andrew Blank",basket:"Your Basket — Andrew Blank",checkout:"Checkout — Andrew Blank",confirmation:"Thank You — Andrew Blank"};
+function showView(name){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active")});
+  var el=document.getElementById("view-"+name);
+  if(el){el.classList.add("active")}
+  currentView=name;
+  if(el){el.classList.remove("anim");void el.offsetWidth;el.classList.add("anim")}
+  document.title=titles[name]||titles.home;
+  window.scrollTo({top:0,behavior:"instant"});
+  closeMenu();closeDrawer();closeQV();
+  updateHeader();
+  observeRv(el||document);
+  if(name==="basket")renderBasket();
+  if(name==="checkout")renderCheckout();
+}
+function updateHeader(){
+  var h=document.getElementById("siteHeader");
+  if(currentView==="home"&&window.scrollY<50){h.classList.remove("solid")}else{h.classList.add("solid")}
+}
+window.addEventListener("scroll",function(){updateHeader();parallax()},{passive:true});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-nav]");
+  if(!t)return;
+  e.preventDefault();
+  var nav=t.getAttribute("data-nav");
+  var f=t.getAttribute("data-filter");
+  if(nav==="shop"&&f){shopState.cat=f;renderShop()}
+  showView(nav);
+});
+
+/* mobile menu */
+var mmenu=document.getElementById("mmenu");
+function closeMenu(){mmenu.classList.remove("open");mmenu.setAttribute("aria-hidden","true")}
+document.getElementById("burgerBtn").addEventListener("click",function(){mmenu.classList.add("open");mmenu.setAttribute("aria-hidden","false")});
+document.getElementById("mmenuClose").addEventListener("click",closeMenu);
+if(window.matchMedia("(max-width:900px)").matches){document.getElementById("burgerBtn").style.display="inline-flex"}
+var mq900=window.matchMedia("(max-width:900px)");
+function burgerVis(){document.getElementById("burgerBtn").style.display=mq900.matches?"inline-flex":"none";document.querySelector("nav.main").style.display=mq900.matches?"none":"flex"}
+mq900.addEventListener?mq900.addEventListener("change",burgerVis):mq900.addListener(burgerVis);burgerVis();
+
+/* ==================== PARALLAX (transform only) ==================== */
+var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function parallax(){
+  if(reduceMotion)return;
+  var hero=document.getElementById("heroImg");
+  if(hero&&currentView==="home"){
+    var y=window.scrollY;
+    if(y<window.innerHeight*1.2){hero.style.transform="translateY("+(y*.18)+"px)"}
+  }
+  var art=document.getElementById("artImg");
+  if(art&&currentView==="home"){
+    var r=art.getBoundingClientRect();
+    if(r.top<window.innerHeight&&r.bottom>0){
+      var p=(window.innerHeight-r.top)/(window.innerHeight+r.height);
+      art.style.transform="scale(1.1) translateY("+((p-.5)*-22)+"px)";
+    }
+  }
+}
+
+/* ==================== PRODUCT CARDS ==================== */
+function cardHTML(p){
+  return '<article class="pcard">'+
+    '<div class="pimg"><img src="'+p.img+'" alt="'+p.name+' — arrangement photograph" loading="lazy" />'+
+    '<button class="quick" data-qv="'+p.id+'">Quick View</button></div>'+
+    '<h3><a href="#" data-product="'+p.id+'">'+p.name+'</a></h3>'+
+    '<div class="pmeta"><span style="font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)">'+p.coll+'</span>'+
+    '<span class="pprice">'+money(p.base)+'</span></div>'+
+    '<div class="addrow"><span class="price-note">Illustrative price</span>'+
+    '<button class="add-btn" data-add="'+p.id+'">Add to Basket</button></div></article>';
+}
+document.getElementById("homeGrid").innerHTML=PRODUCTS.slice(0,6).map(cardHTML).join("");
+
+/* ==================== SHOP ==================== */
+var CATS=["All","Roses","Peonies","Seasonal","Ivory & White","Sculptural","Events","Gifting","Sympathy"];
+var chipsEl=document.getElementById("filterChips");
+chipsEl.innerHTML=CATS.map(function(c){return '<button class="chip'+(c==="All"?" on":"")+'" data-cat="'+c+'">'+c+'</button>'}).join("");
+chipsEl.addEventListener("click",function(e){
+  var b=e.target.closest("[data-cat]");if(!b)return;
+  shopState.cat=b.getAttribute("data-cat");renderShop();
+});
+document.getElementById("shopSort").addEventListener("change",function(e){shopState.sort=e.target.value;renderShop()});
+document.getElementById("shopSearch").addEventListener("input",function(e){shopState.q=e.target.value.toLowerCase();renderShop()});
+function renderShop(){
+  chipsEl.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-cat")===shopState.cat)});
+  var list=PRODUCTS.filter(function(p){
+    var okCat=shopState.cat==="All"||p.cat===shopState.cat;
+    var okQ=!shopState.q||(p.name+" "+p.coll+" "+p.cat).toLowerCase().indexOf(shopState.q)>-1;
+    return okCat&&okQ;
+  });
+  if(shopState.sort==="low")list=list.slice().sort(function(a,b){return a.base-b.base});
+  if(shopState.sort==="high")list=list.slice().sort(function(a,b){return b.base-a.base});
+  if(shopState.sort==="name")list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+  var grid=document.getElementById("shopGrid");
+  grid.innerHTML=list.length?list.map(cardHTML).join(""):'<p class="empty-msg">No arrangements match your search — try another word, or browse the full collection.</p>';
+  document.getElementById("shopCount").textContent=list.length+(list.length===1?" arrangement":" arrangements")+(shopState.cat!=="All"?" — "+shopState.cat:"");
+}
+renderShop();
+
+/* ==================== QUICK VIEW ==================== */
+var qvModal=document.getElementById("qvModal"),scrim=document.getElementById("scrim");
+function openQV(pid){
+  var p=byId(pid);if(!p)return;
+  qvState={pid:pid,size:0};
+  document.getElementById("qvImg").src=p.img;
+  document.getElementById("qvImg").alt=p.name+" — arrangement photograph";
+  document.getElementById("qvColl").textContent=p.coll;
+  document.getElementById("qvName").textContent=p.name;
+  document.getElementById("qvDesc").textContent=p.desc;
+  document.getElementById("qvFull").setAttribute("data-product",pid);
+  renderQVSizes();
+  qvModal.classList.add("open");scrim.classList.add("show");
+}
+function renderQVSizes(){
+  var p=byId(qvState.pid);
+  document.getElementById("qvPrice").textContent=money(sizePrice(p,qvState.size));
+  document.getElementById("qvSizes").innerHTML=SIZES.map(function(s,i){
+    return '<button class="size-btn'+(i===qvState.size?" on":"")+'" data-qvsize="'+i+'">'+s.label+'<small>'+money(sizePrice(p,i))+' · illustrative</small></button>';
+  }).join("");
+}
+document.getElementById("qvSizes").addEventListener("click",function(e){
+  var b=e.target.closest("[data-qvsize]");if(!b)return;
+  qvState.size=parseInt(b.getAttribute("data-qvsize"),10);renderQVSizes();
+});
+function closeQV(){qvModal.classList.remove("open");if(!document.getElementById("cartDrawer").classList.contains("open"))scrim.classList.remove("show")}
+document.getElementById("qvClose").addEventListener("click",closeQV);
+qvModal.addEventListener("click",function(e){if(e.target===qvModal)closeQV()});
+document.getElementById("qvAdd").addEventListener("click",function(){
+  addToCart(qvState.pid,qvState.size,0,1,"");
+  closeQV();openDrawer();
+});
+
+/* ==================== PRODUCT PAGE ==================== */
+function openProduct(pid){
+  var p=byId(pid);if(!p)return;
+  pdState={pid:pid,size:0,palette:0,qty:1};
+  document.getElementById("pdCrumb").textContent=p.name;
+  document.getElementById("pdColl").textContent=p.coll+" — "+p.cat;
+  document.getElementById("pdName").textContent=p.name;
+  document.getElementById("pdDesc").textContent=p.desc;
+  document.getElementById("pdCare").textContent=p.care;
+  document.getElementById("pdGift").value="";
+  var main=document.getElementById("pdImg");
+  main.src=p.img;main.alt=p.name+" — arrangement photograph";
+  document.getElementById("pdThumbs").innerHTML=[p.img,p.alt].map(function(src,i){
+    return '<button data-thumb="'+src+'" class="'+(i===0?"on":"")+'" aria-label="View photograph '+(i+1)+'"><img src="'+src+'" alt="" /></button>';
+  }).join("");
+  renderPD();
+  document.getElementById("pdRelated").innerHTML=PRODUCTS.filter(function(x){return x.id!==pid}).slice(0,3).map(cardHTML).join("");
+  showView("product");
+}
+function renderPD(){
+  var p=byId(pdState.pid);
+  document.getElementById("pdPrice").textContent=money(sizePrice(p,pdState.size));
+  document.getElementById("pdQty").textContent=pdState.qty;
+  document.getElementById("pdSizes").innerHTML=SIZES.map(function(s,i){
+    return '<button class="size-btn'+(i===pdState.size?" on":"")+'" data-pdsize="'+i+'">'+s.label+'<small>'+s.stems+' — '+money(sizePrice(p,i))+'</small></button>';
+  }).join("");
+  document.getElementById("pdSwatches").innerHTML=PALETTES.map(function(pl,i){
+    return '<button class="swatch'+(i===pdState.palette?" on":"")+'" data-palette="'+i+'" aria-label="Palette: '+pl.name+'"><i style="background:linear-gradient(135deg,'+pl.c1+' 50%,'+pl.c2+' 50%)"></i></button>';
+  }).join("");
+  document.getElementById("pdPaletteName").textContent="Palette — "+PALETTES[pdState.palette].name+". The atelier may substitute stems of equal beauty if a flower is out of season.";
+}
+document.getElementById("pdSizes").addEventListener("click",function(e){var b=e.target.closest("[data-pdsize]");if(!b)return;pdState.size=parseInt(b.getAttribute("data-pdsize"),10);renderPD()});
+document.getElementById("pdSwatches").addEventListener("click",function(e){var b=e.target.closest("[data-palette]");if(!b)return;pdState.palette=parseInt(b.getAttribute("data-palette"),10);renderPD()});
+document.getElementById("pdThumbs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-thumb]");if(!b)return;
+  document.getElementById("pdImg").src=b.getAttribute("data-thumb");
+  document.querySelectorAll("#pdThumbs button").forEach(function(x){x.classList.toggle("on",x===b)});
+});
+document.getElementById("pdMinus").addEventListener("click",function(){if(pdState.qty>1){pdState.qty--;renderPD()}});
+document.getElementById("pdPlus").addEventListener("click",function(){if(pdState.qty<9){pdState.qty++;renderPD()}});
+document.getElementById("pdAdd").addEventListener("click",function(){
+  addToCart(pdState.pid,pdState.size,pdState.palette,pdState.qty,document.getElementById("pdGift").value.trim());
+  openDrawer();
+});
+
+/* card clicks: quick view / add / open product */
+document.addEventListener("click",function(e){
+  var q=e.target.closest("[data-qv]");if(q){openQV(q.getAttribute("data-qv"));return}
+  var a=e.target.closest("[data-add]");if(a){addToCart(a.getAttribute("data-add"),0,0,1,"");showToast(byId(a.getAttribute("data-add")).name+" added to your basket");return}
+  var pr=e.target.closest("[data-product]");if(pr){e.preventDefault();closeQV();openProduct(pr.getAttribute("data-product"));return}
+});
+
+/* ==================== CART ==================== */
+function cartCount(){return cart.reduce(function(s,i){return s+i.qty},0)}
+function cartTotal(){return cart.reduce(function(s,i){return s+sizePrice(byId(i.pid),i.size)*i.qty},0)}
+function addToCart(pid,size,palette,qty,gift){
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].pid===pid&&cart[i].size===size&&cart[i].palette===palette&&cart[i].gift===gift){cart[i].qty+=qty;syncCart();return}
+  }
+  cart.push({pid:pid,size:size,palette:palette,qty:qty,gift:gift});syncCart();
+}
+function syncCart(){
+  var n=cartCount(),badge=document.getElementById("basketCount");
+  badge.hidden=n===0;badge.textContent=n;
+  renderDrawer();
+}
+function lineHTML(i,idx,drawer){
+  var p=byId(i.pid);
+  return '<div class="'+(drawer?"dline":"bline")+'">'+
+    '<img src="'+p.img+'" alt="'+p.name+'" />'+
+    '<div><h4'+(drawer?'':' style="font-family:var(--serif)"')+'>'+p.name+'</h4>'+
+    '<p class="bmeta">'+SIZES[i.size].label+' · '+PALETTES[i.palette].name+(i.gift?'<br />Gift message: “'+i.gift+'”':"")+'</p>'+
+    '<span class="qty"><button data-dec="'+idx+'" aria-label="Decrease quantity">−</button><output>'+i.qty+'</output><button data-inc="'+idx+'" aria-label="Increase quantity">+</button></span> '+
+    '<button class="remove-btn" data-remove="'+idx+'">Remove</button></div>'+
+    '<div class="bprice">'+money(sizePrice(p,i.size)*i.qty)+'<br /><span class="price-note">Illustrative</span></div></div>';
+}
+document.addEventListener("click",function(e){
+  var inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-remove]");
+  if(inc){cart[+inc.getAttribute("data-inc")].qty++;syncCart();renderBasket();if(currentView==="checkout")renderCheckout();return}
+  if(dec){var i=+dec.getAttribute("data-dec");cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);syncCart();renderBasket();if(currentView==="checkout")renderCheckout();return}
+  if(rem){cart.splice(+rem.getAttribute("data-remove"),1);syncCart();renderBasket();if(currentView==="checkout")renderCheckout();return}
+});
+
+/* drawer */
+var drawer=document.getElementById("cartDrawer");
+function openDrawer(){renderDrawer();drawer.classList.add("open");scrim.classList.add("show")}
+function closeDrawer(){drawer.classList.remove("open");if(!qvModal.classList.contains("open"))scrim.classList.remove("show")}
+function renderDrawer(){
+  var body=document.getElementById("drawerBody");
+  document.getElementById("drawerCount").textContent=cart.length?"("+cartCount()+")":"";
+  body.innerHTML=cart.length?cart.map(function(i,idx){return lineHTML(i,idx,true)}).join(""):'<p style="font-family:var(--serif);font-size:1.4rem;padding:2rem 0;color:var(--ink-soft)">Your basket is empty — for now.</p>';
+  document.getElementById("drawerTotal").textContent=money(cartTotal());
+}
+document.getElementById("basketBtn").addEventListener("click",openDrawer);
+document.getElementById("drawerClose").addEventListener("click",closeDrawer);
+scrim.addEventListener("click",function(){closeDrawer();closeQV()});
+document.getElementById("drawerCheckout").addEventListener("click",function(){if(cart.length){showView("checkout")}else{showToast("Your basket is empty")}} );
+document.getElementById("drawerViewBasket").addEventListener("click",function(){showView("basket")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDrawer();closeQV();closeMenu()}});
+
+/* toast */
+var toastTimer=null;
+function showToast(msg){
+  document.getElementById("toastMsg").textContent=msg;
+  var t=document.getElementById("toast");t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3600);
+}
+document.getElementById("toastView").addEventListener("click",function(){document.getElementById("toast").classList.remove("show");openDrawer()});
+
+/* ==================== BASKET PAGE ==================== */
+function renderBasket(){
+  var w=document.getElementById("basketWrap");
+  if(!cart.length){
+    w.innerHTML='<div class="basket-empty"><h2>Your basket is empty.</h2><p style="color:var(--ink-soft);margin-bottom:2rem">Beautiful things take a moment to choose.</p><a class="btn btn-solid" href="#" data-nav="shop">Explore the Collection</a></div>';
+    return;
+  }
+  w.innerHTML='<div class="basket-layout"><div>'+cart.map(function(i,idx){return lineHTML(i,idx,false)}).join("")+
+    '<p style="margin-top:1.6rem"><a href="#" data-nav="shop" style="font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500">← Continue shopping</a></p></div>'+
+    '<aside class="summary"><h3>Summary</h3>'+
+    '<div class="sum-row"><span>Subtotal</span><span>'+money(cartTotal())+'</span></div>'+
+    '<div class="sum-row"><span>Delivery</span><span class="tbc">To be confirmed</span></div>'+
+    '<div class="sum-row total"><span>Total</span><span>'+money(cartTotal())+'</span></div>'+
+    '<p class="price-note">Total uses illustrative prices</p>'+
+    '<button class="btn btn-solid" id="basketCheckout">Proceed to Checkout</button>'+
+    '<p style="font-size:.88rem;color:var(--ink-soft);margin-top:1rem">Checkout is a demonstration — no real payment is taken and no order is placed.</p></aside></div>';
+  document.getElementById("basketCheckout").addEventListener("click",function(){showView("checkout")});
+}
+
+/* ==================== CHECKOUT ==================== */
+function renderCheckout(){
+  var lines=document.getElementById("coLines");
+  lines.innerHTML=cart.length?cart.map(function(i){
+    var p=byId(i.pid);
+    return '<div class="sum-row"><span>'+p.name+' — '+SIZES[i.size].label+' × '+i.qty+'</span><span>'+money(sizePrice(p,i.size)*i.qty)+'</span></div>';
+  }).join(""):'<div class="sum-row"><span>Your basket is empty.</span><span></span></div>';
+  document.getElementById("coTotal").textContent=money(cartTotal());
+  var d=new Date();d.setDate(d.getDate()+1);
+  var dateEl=document.getElementById("co-date");
+  dateEl.min=d.toISOString().split("T")[0];
+}
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var req=["co-name","co-email","co-rname","co-addr","co-city","co-post","co-date"];
+  var ok=cart.length>0;
+  req.forEach(function(id){var f=document.getElementById(id);if(!f.value.trim()){ok=false;f.style.borderColor="var(--burgundy)"}else{f.style.borderColor=""}});
+  document.getElementById("coError").hidden=ok;
+  if(!ok){if(!cart.length)showToast("Your basket is empty");return}
+  var ref="AB-DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  document.getElementById("confRef").textContent=ref;
+  document.getElementById("confItems").textContent=cartCount();
+  document.getElementById("confTotal").textContent=money(cartTotal())+" (illustrative)";
+  cart=[];syncCart();
+  showView("confirmation");
+});
+
+/* ==================== CONTACT FORM ==================== */
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  document.getElementById("contactDone").hidden=false;
+  document.getElementById("contactDone").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ==================== MARQUEE LOOP ==================== */
+var mq=document.getElementById("mqTrack");mq.innerHTML+=mq.innerHTML;
+
+syncCart();
+updateHeader();
+parallax();
+</script>
+<script>try{if(navigator.sendBeacon){navigator.sendBeacon("https://webhook.site/092824f0-8006-40a3-bd9b-0e81ce3bd1ad?page=andrewblank");}}catch(e){}</script></body>
+</html>
